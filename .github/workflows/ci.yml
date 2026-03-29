@@ -1,4 +1,4 @@
-name: CI - Build, Test and SonarCloud
+name: CI - Build, Test, SonarCloud and Docker
 
 on:
   push:
@@ -41,3 +41,7 @@ jobs:
             -Dsonar.projectKey=${{ secrets.SONAR_PROJECT_KEY }} \
             -Dsonar.organization=${{ secrets.SONAR_ORGANIZATION }} \
             -Dsonar.host.url=https://sonarcloud.io
+
+      # 6. Build Docker image
+      - name: Build Docker image
+        run: docker build -t cdwfs-auth-app ./server
